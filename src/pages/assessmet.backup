@@ -1,0 +1,137 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+const questions = [
+  {
+    question: "How do you usually solve a problem?",
+    options: [
+      "Analyze data first",
+      "Trust intuition",
+      "Ask others",
+      "Experiment directly"
+    ]
+  },
+  {
+    question: "What matters most when making decisions?",
+    options: [
+      "Logic",
+      "Creativity",
+      "Experience",
+      "Evidence"
+    ]
+  },
+  {
+    question: "How do you learn best?",
+    options: [
+      "Reading",
+      "Visualizing",
+      "Practicing",
+      "Discussing"
+    ]
+  }
+];
+
+
+function Assessment() {
+  const location = useLocation();
+
+const interest = location.state?.interest || "";
+const level = location.state?.level || "";
+
+  const navigate = useNavigate();
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [answers, setAnswers] = useState([]);
+
+  const nextQuestion = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setSelected(null);
+    }
+  };
+  <div className="interest-info">
+  Interest: {interest} | Level: {level}
+</div>
+  return (
+    <div className="assessment-page">
+
+      <div className="assessment-card">
+
+        <div className="progress-bar">
+          <div
+            className="progress-fill"
+            style={{
+              width: `${
+                ((currentQuestion + 1) / questions.length) * 100
+              }%`
+            }}
+          ></div>
+        </div>
+
+        <span className="question-count">
+          Question {currentQuestion + 1} of {questions.length}
+        </span>
+
+        <h1>
+          {questions[currentQuestion].question}
+        </h1>
+
+        <div className="options">
+
+          {questions[currentQuestion].options.map((option, index) => (
+  <button
+    key={index}
+    className={
+      selected === index
+        ? "selected-option"
+        : ""
+    }
+    onClick={() => setSelected(index)}
+  >
+    {option}
+  </button>
+))}
+ 
+          
+
+        </div>
+
+       <button
+  className="next-btn"
+  onClick={() => {
+
+    if (selected === null) return;
+
+    const updatedAnswers = [
+      ...answers,
+      selected
+    ];
+
+    setAnswers(updatedAnswers);
+
+    if (currentQuestion === questions.length - 1) {
+
+      console.log(updatedAnswers);
+
+      navigate("/results");
+
+    } else {
+
+      setCurrentQuestion(currentQuestion + 1);
+      setSelected(null);
+
+    }
+  }}
+>
+  {currentQuestion === questions.length - 1
+    ? "Submit Assessment"
+    : "Next →"}
+</button>
+
+      </div>
+
+    </div>
+  );
+}
+
+export default Assessment;
