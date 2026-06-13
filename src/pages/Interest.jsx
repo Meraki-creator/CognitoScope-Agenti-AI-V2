@@ -13,7 +13,20 @@ function Interest() {
 
       <div className="interest-card">
 
-        <h1>Select Your Interest</h1>
+        <>
+  <span className="brand-tag">
+    COGNITOSCOPE
+  </span>
+
+  <h1>
+    Discover How You Think
+  </h1>
+
+  <p className="interest-subtitle">
+    Select an area of interest and your knowledge level
+    to begin your personalized cognitive assessment.
+  </p>
+</>
 
         <select
           value={interest}

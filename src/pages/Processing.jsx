@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
+import { generateReport } from "../services/groq";
 function Processing() {
 
   const navigate = useNavigate();
@@ -8,19 +9,25 @@ function Processing() {
 
   useEffect(() => {
 
-    const timer = setTimeout(() => {
+  const runAnalysis = async () => {
 
-      navigate("/results", {
-        state: {
-          answers: location.state?.answers
-        }
-      });
+    const report =
+      await generateReport(
+        location.state?.interest,
+        location.state?.level,
+        location.state?.answers || []
+      );
 
-    }, 3000);
+    navigate("/results", {
+      state: {
+        report
+      }
+    });
+  };
 
-    return () => clearTimeout(timer);
+  runAnalysis();
 
-  }, []);
+}, []);
 
   return (
     <div className="processing-page">

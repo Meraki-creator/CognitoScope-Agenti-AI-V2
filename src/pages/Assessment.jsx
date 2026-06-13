@@ -1,22 +1,47 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+
+import {
+  generateAssessmentQuestions
+} from "../services/groq";
 
 function Assessment() {
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const interest =
+    location.state?.interest || "Technology & AI";
+
+  const level =
+    location.state?.level || "Beginner";
 
   const [step, setStep] = useState(1);
+  const [questions, setQuestions] = useState([]);
   const [answer, setAnswer] = useState("");
   const [answers, setAnswers] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const questions = {
-    1: "What fascinates you most about your chosen interest?",
-    2: "Why does that interest you?",
-    3: "When facing a challenge, how do you usually approach it?",
-    4: "Can you share a real example?",
-    5: "Describe a moment that changed your perspective.",
-    6: "What did you learn from that experience?"
+  useEffect(() => {
+
+  const loadQuestions = async () => {
+
+    setLoading(true);
+
+    const aiQuestions =
+      await generateAssessmentQuestions(
+        interest,
+        level
+      );
+
+    setQuestions(aiQuestions);
+
+    setLoading(false);
   };
+
+  loadQuestions();
+
+}, []);
 
   const nextStep = () => {
 
@@ -29,15 +54,18 @@ function Assessment() {
 
   setAnswers(updatedAnswers);
 
-  if (step < 6) {
+  if (step < 3) {
 
     setStep(step + 1);
+
     setAnswer("");
 
   } else {
 
     navigate("/processing", {
       state: {
+        interest,
+        level,
         answers: updatedAnswers
       }
     });
@@ -51,12 +79,14 @@ function Assessment() {
       <div className="assessment-card">
 
         <span className="question-count">
-          Step {step} of 6
+          Step {step} of 3
         </span>
 
         <h1>
-          {questions[step]}
-        </h1>
+  {loading
+    ? "Generating Questions..."
+    : questions[step - 1]}
+</h1>
 
         <textarea
           value={answer}
@@ -68,8 +98,11 @@ function Assessment() {
         <button
           className="next-btn"
           onClick={nextStep}
+          disabled={loading}
         >
-          {step === 6
+          {loading
+            ? "Thinking..."
+            : step === 3
             ? "Analyze →"
             : "Continue →"}
         </button>
