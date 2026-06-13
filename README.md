@@ -1,18 +1,68 @@
-# React + Vite
+# 🧠 CognitoScope
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CognitoScope is an AI-powered cognitive assessment platform that analyzes how users think, learn, and approach problems through personalized assessments.
 
-Currently, two official plugins are available:
+Instead of testing factual knowledge, CognitoScope focuses on cognitive patterns, learning styles, decision-making tendencies, strengths, and growth opportunities.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Interest-based assessment generation
+- Knowledge-level customization
+- AI-generated assessment questions
+- Personalized cognitive analysis
+- Learning style identification
+- Strength and growth area detection
+- Confidence-based reporting
+- PDF report generation
+- Modern responsive UI
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## 🚀 How It Works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Select an area of interest
+2. Choose your knowledge level
+3. Answer AI-generated questions
+4. Receive a personalized cognitive profile
+5. Download a professional PDF report
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- React Router DOM
+- CSS
+
+### AI
+- Groq API
+- Llama 3.3 70B Versatile
+
+### Reporting
+- jsPDF
+
+---
+
+## 📊 Assessment Philosophy
+
+CognitoScope evaluates:
+
+- Curiosity
+- Learning habits
+- Decision-making patterns
+- Problem-solving approaches
+- Cognitive preferences
+
+The platform focuses on **how users think**, rather than **how much they know**.
+
+---
+
+## ⚠️ Disclaimer
+
+CognitoScope provides exploratory cognitive insights based on user responses. Results should not be considered psychological, educational, or professional evaluations.
+
+---
+
