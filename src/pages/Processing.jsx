@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-import { generateReport } from "../services/groq";
+import axios from "axios";
 function Processing() {
 
   const navigate = useNavigate();
@@ -11,12 +11,16 @@ function Processing() {
 
   const runAnalysis = async () => {
 
-    const report =
-      await generateReport(
-        location.state?.interest,
-        location.state?.level,
-        location.state?.answers || []
-      );
+    const response = await axios.post(
+  "http://localhost:5000/api/analyze",
+  {
+    interest: location.state?.interest,
+    level: location.state?.level,
+    answers: location.state?.answers || [],
+  }
+);
+
+const report = response.data.report;
 
     navigate("/results", {
       state: {

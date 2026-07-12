@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import {
-  generateAssessmentQuestions
-} from "../services/groq";
+import axios from "axios";
 
 function Assessment() {
 
@@ -28,13 +26,15 @@ function Assessment() {
 
     setLoading(true);
 
-    const aiQuestions =
-      await generateAssessmentQuestions(
-        interest,
-        level
-      );
+   const response = await axios.post(
+  "http://localhost:5000/api/generate-questions",
+  {
+    interest,
+    level,
+  }
+);
 
-    setQuestions(aiQuestions);
+setQuestions(response.data.questions);
 
     setLoading(false);
   };
