@@ -1,5 +1,5 @@
 import "dotenv/config";
-
+import { ReportSchema } from "../schemas/reportSchema.js";
 import { ChatGroq } from "@langchain/groq";
 import { PromptTemplate } from "@langchain/core/prompts";
 
@@ -8,6 +8,8 @@ const llm = new ChatGroq({
   model: "llama-3.3-70b-versatile",
   temperature: 0.3,
 });
+const structuredLLM =
+  llm.withStructuredOutput(ReportSchema);
 
 
 export async function generateReport(
@@ -147,17 +149,9 @@ const formattedPrompt = await prompt.format({
   answers: answers.join("\n"),
 });
 
-const response = await llm.invoke(formattedPrompt);
+const report = await structuredLLM.invoke(formattedPrompt);
 
-    const raw = response.content;
-
-    const cleaned =
-      raw
-        .replace(/```json/g, "")
-        .replace(/```/g, "")
-        .trim();
-
-    return JSON.parse(cleaned);
+return report;
 
   } catch (error) {
 
