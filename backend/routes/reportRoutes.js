@@ -4,7 +4,10 @@ import { generateReport } from "../services/reportService.js";
 const router = express.Router();
 
 router.post("/analyze", async (req, res) => {
+
+  
   try {
+  
     const { interest, level, answers } = req.body;
 
     const report = await generateReport(

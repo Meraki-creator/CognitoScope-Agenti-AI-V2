@@ -2,6 +2,8 @@ import "dotenv/config";
 import { ReportSchema } from "../schemas/reportSchema.js";
 import { ChatGroq } from "@langchain/groq";
 import { PromptTemplate } from "@langchain/core/prompts";
+import { retrieveKnowledge } from "../rag/ragService.js";
+
 
 const llm = new ChatGroq({
   apiKey: process.env.GROQ_API_KEY,
@@ -22,8 +24,13 @@ export async function generateReport(
 
 if (
   combined.replace(/\s/g, "").length < 15 ||
-  combined === "idk idk idk" ||
-  combined.includes("idk")
+  combined.includes("idk") ||
+  combined.includes("i don't know") ||
+  combined.includes("i do not know") ||
+  combined.includes("dont know") ||
+  combined.includes("don't know") ||
+  combined.includes("do not know") ||
+  combined.includes("no idea")
 ) {
   return {
     archetype: "Insufficient Evidence",
@@ -48,7 +55,15 @@ if (
     confidence: "15%"
   };
 }
-  try {
+try {
+    console.log("🚀 generateReport() started");
+    const query = answers.join(" ");
+    console.log("📝 Query:", query);
+    const docs = await retrieveKnowledge(query);
+   
+    const context = docs
+      .map((doc) => doc.pageContent)
+      .join("\n\n");
 
     const prompt = PromptTemplate.fromTemplate(`
 You are an expert cognitive analyst. Be evidence-based and honest.
@@ -60,6 +75,9 @@ Interest:
 
 Knowledge Level:
 {level}
+
+Relevant Psychology Knowledge:
+{context}
 
 Answers:
 {answers}
@@ -123,29 +141,13 @@ Some useful information but limited evidence.
 Below 50%
 Very short, vague, or unclear answers.
 
-Return ONLY valid JSON:
-
-{
-  "archetype":"",
-  "summary":"",
-  "strengths":[
-    "Strength 1",
-    "Strength 2",
-    "Strength 3"
-  ],
-  "growthAreas":[
-    "",
-    "",
-    ""
-  ],
-  "learningStyle":"",
-  "confidence":"0-100%"
-}
+Return the response using the required structured schema.
 `);
 
 const formattedPrompt = await prompt.format({
   interest,
   level,
+  context,
   answers: answers.join("\n"),
 });
 

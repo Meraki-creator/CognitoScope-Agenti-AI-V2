@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import reportRoutes from "./routes/reportRoutes.js";
-
+import { createVectorStore } from "./rag/ragService.js";
 import questionRoutes from "./routes/questionRoutes.js";
 
 dotenv.config();
@@ -23,7 +23,9 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
+await createVectorStore();
 
+console.log("✅ Knowledge Base Ready");
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
