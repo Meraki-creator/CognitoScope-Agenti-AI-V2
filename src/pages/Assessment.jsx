@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-
+const API_URL = import.meta.env.VITE_API_URL;
 import axios from "axios";
 
 function Assessment() {
@@ -26,8 +26,8 @@ function Assessment() {
 
     setLoading(true);
 
-   const response = await axios.post(
-  "http://localhost:5000/api/generate-questions",
+const response = await axios.post(
+  `${API_URL}/api/generate-questions`,
   {
     interest,
     level,
