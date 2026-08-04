@@ -1,68 +1,136 @@
 # 🧠 CognitoScope
 
-CognitoScope is an AI-powered cognitive assessment platform that analyzes how users think, learn, and approach problems through personalized assessments.
+An AI-powered Cognitive Intelligence Assessment Platform that analyzes how users think, reason, and learn through personalized assessments.
 
-Instead of testing factual knowledge, CognitoScope focuses on cognitive patterns, learning styles, decision-making tendencies, strengths, and growth opportunities.
+Unlike traditional quizzes that only provide scores, CognitoScope generates a detailed cognitive profile including strengths, growth areas, learning style, and confidence using AI and Retrieval-Augmented Generation (RAG).
+
+---
+
+## 🚀 Live Demo
+
+🌐 Frontend: https://cognito-scope.vercel.app
+
+⚙️ Backend: https://cognitoscope.onrender.com
 
 ---
 
 ## ✨ Features
 
-- Interest-based assessment generation
-- Knowledge-level customization
-- AI-generated assessment questions
-- Personalized cognitive analysis
-- Learning style identification
-- Strength and growth area detection
-- Confidence-based reporting
-- PDF report generation
-- Modern responsive UI
+- 🧠 AI-generated assessment questions
+- 📊 Personalized cognitive intelligence reports
+- 📚 Retrieval-Augmented Generation (RAG)
+- 🔍 Semantic search using embeddings
+- 📄 Downloadable PDF reports
+- ⚡ Modern responsive UI
+- ☁️ Cloud deployment
 
 ---
 
-## 🚀 How It Works
-
-1. Select an area of interest
-2. Choose your knowledge level
-3. Answer AI-generated questions
-4. Receive a personalized cognitive profile
-5. Download a professional PDF report
-
----
-
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
 ### Frontend
-- React
-- React Router DOM
+- React.js
+- Vite
+- Axios
 - CSS
 
-### AI
-- Groq API
-- Llama 3.3 70B Versatile
+### Backend
+- Node.js
+- Express.js
 
-### Reporting
-- jsPDF
+### AI & RAG
+- Google Gemini
+- LangChain
+- Google Embeddings
+- Memory Vector Store
 
----
-
-## 📊 Assessment Philosophy
-
-CognitoScope evaluates:
-
-- Curiosity
-- Learning habits
-- Decision-making patterns
-- Problem-solving approaches
-- Cognitive preferences
-
-The platform focuses on **how users think**, rather than **how much they know**.
+### Deployment
+- Vercel
+- Render
 
 ---
 
-## ⚠️ Disclaimer
+## 🏗 Project Architecture
 
-CognitoScope provides exploratory cognitive insights based on user responses. Results should not be considered psychological, educational, or professional evaluations.
+```
+User
+      │
+      ▼
+React Frontend
+      │
+      ▼
+Express Backend
+      │
+      ▼
+LangChain
+      │
+      ▼
+Retriever (RAG)
+      │
+      ▼
+Memory Vector Store
+      │
+      ▼
+Google Gemini
+      │
+      ▼
+Cognitive Intelligence Report
+      │
+      ▼
+PDF Download
+```
 
 ---
 
+## 🔄 Workflow
+
+1. User selects an interest and knowledge level.
+2. AI generates three personalized assessment questions.
+3. User submits responses.
+4. LangChain retrieves relevant knowledge using RAG.
+5. Google Gemini analyzes the responses.
+6. A personalized cognitive report is generated.
+7. User can download the report as a PDF.
+
+---
+
+## 📁 Project Structure
+
+```
+CognitoScope/
+│
+├── backend/
+│   ├── routes/
+│   ├── services/
+│   ├── rag/
+│   ├── knowledge/
+│   └── server.js
+│
+├── src/
+│   ├── pages/
+│   ├── components/
+│   ├── assets/
+│   └── App.jsx
+│
+├── public/
+└── README.md
+```
+
+---
+
+## 🧠 Why CognitoScope?
+
+Traditional assessment platforms mainly evaluate correct answers.
+
+CognitoScope focuses on understanding **how users think**, generating explainable AI-powered cognitive insights instead of simple scores.
+
+---
+
+## 🔮 Future Enhancements
+
+- User authentication
+- Dashboard with previous reports
+- Adaptive questioning
+- Voice-based cognitive assessment
+- Analytics and visual insights
+- Multi-language support
